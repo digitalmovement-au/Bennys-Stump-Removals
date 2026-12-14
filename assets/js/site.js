@@ -119,6 +119,12 @@
     item.addEventListener('mouseleave',function(){set(false)});
   });
 
+  // Read more toggles
+  document.querySelectorAll('.read-more').forEach(function(b){
+    var box=b.closest('.m-copy'), label=b.querySelector('span');
+    b.addEventListener('click',function(){var o=!box.classList.contains('open');box.classList.toggle('open',o);b.setAttribute('aria-expanded',o);label.textContent=o?'Read less':'Read more';});
+  });
+
   // Tabs (FAQ topics)
   document.querySelectorAll('[role=tablist]').forEach(function(list){
     var tabs=[].slice.call(list.querySelectorAll('[role=tab]'));
