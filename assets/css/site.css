@@ -725,3 +725,5 @@ h1,h2,h3,.finish dt,.factors b,.th-in>span,.cmp tbody th,.p-txt b,.how .cam{text
 @media (max-width:900px){.mrow{grid-template-columns:1fr}.mrow.rev .m-media{order:0}.m-media{max-width:640px;margin:0 auto;width:100%}}
 @media (prefers-reduced-motion:reduce){.m-more{transition:none}}
 .read-more{text-transform:capitalize}
+.m-more-in{min-height:0;overflow:hidden}
+.m-more-in>h3:first-child{margin-top:6px}
