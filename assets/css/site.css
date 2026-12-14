@@ -641,3 +641,7 @@ h1,h2,h3,.finish dt,.factors b,.th-in>span,.cmp tbody th,.p-txt b,.how .cam{text
 .tab-panel[hidden]{display:none}
 .faq-tabs .faq-list details:first-of-type{border-top:2px solid var(--rule)}
 @media (max-width:700px){.tabbar{display:grid;grid-template-columns:1fr 1fr}.tab{padding:12px 10px;font-size:.92rem}}
+.faq-tabs .tabbar{max-width:1180px;flex-wrap:nowrap}
+.faq-tabs .tab{white-space:nowrap}
+.faq-tabs .tab-panel{max-width:960px;margin:0 auto}
+@media (max-width:1000px){.faq-tabs .tabbar{flex-wrap:wrap}}
