@@ -853,3 +853,7 @@ summary{font-size:1.18rem}
 }
 .map-band,.map-full{background:var(--teal-dk)!important}
 .map-band,.map-full,.map-over{display:flow-root}@media (min-width:701px){.map-over{display:flex}}
+/* Inner page FAQ blocks: two columns like the home page */
+.faq-grid .faq-list details:first-of-type{border-top:2px solid var(--rule)}
+.faq-grid>div:first-child{align-self:start;position:sticky;top:110px}
+@media (max-width:900px){.faq-grid>div:first-child{position:static}}
