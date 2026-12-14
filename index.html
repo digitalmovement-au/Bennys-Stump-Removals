@@ -81,7 +81,7 @@ p{margin:0 0 1em}
 .nav a:hover{text-decoration:underline;text-decoration-color:var(--coral);text-decoration-thickness:2px;text-underline-offset:6px}
 .top-call{font-weight:800;font-size:1.15rem;text-decoration:none;white-space:nowrap}
 .top .btn{padding:13px 18px;font-size:.98rem}
-@media (max-width:1040px){.nav{display:none}.top-call{margin-left:auto}}
+@media (max-width:1180px){.nav{display:none}.top-call{margin-left:auto}}
 @media (max-width:560px){.top .btn{display:none}.logo img{height:52px}.top .wrap{height:70px}}
 
 /* Hero */
@@ -175,6 +175,44 @@ fieldset{border:0;padding:0;margin:0 0 18px;min-width:0}
 @media (max-width:900px){.yards{grid-template-columns:1fr}.yard{flex-direction:row}.yard img{width:38%;aspect-ratio:auto;border-bottom:0;border-right:2px solid var(--rule)}}
 @media (max-width:560px){.yard{flex-direction:column}.yard img{width:100%;aspect-ratio:4/3;border-right:0;border-bottom:2px solid var(--rule)}}
 
+
+/* Benefits */
+.why-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(32px,5vw,90px);align-items:start}
+.why-grid .intro{position:sticky;top:120px;margin:0}
+.why-grid .intro .btn{margin-top:28px}
+.why-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:34px 40px}
+.why-list li{padding-top:18px;border-top:3px solid var(--teal)}
+.why-list h3{margin-bottom:8px}
+.why-list p{color:var(--soft);margin:0}
+@media (max-width:900px){.why-grid{grid-template-columns:1fr}.why-grid .intro{position:static}}
+@media (max-width:560px){.why-list{grid-template-columns:1fr}}
+
+/* Grinding vs removal table */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.cmp-wrap{overflow-x:auto;border:2px solid var(--rule);border-radius:10px}
+.cmp{width:100%;border-collapse:collapse;min-width:640px;background:var(--white)}
+.cmp th,.cmp td{text-align:left;padding:16px 20px;border-bottom:1px solid var(--rule);vertical-align:top}
+.cmp tbody tr:last-child>*{border-bottom:0}
+.cmp thead th{font-family:var(--head);font-weight:400;font-size:1.35rem;background:var(--paper)}
+.cmp thead th:nth-child(2){background:var(--teal);color:var(--cream)}
+.cmp tbody th{font-weight:800;width:22%}
+.cmp td:nth-child(2){background:#fdf8ec;font-weight:600}
+.cmp td:nth-child(3){color:var(--soft)}
+
+/* Prep checklist */
+.prep-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(32px,5vw,90px);align-items:start}
+.prep-grid .intro{margin:0}
+.prep{list-style:none;margin:0;padding:0;border-top:2px solid var(--rule)}
+.prep li{border-bottom:2px solid var(--rule)}
+.prep label{display:flex;gap:16px;align-items:flex-start;padding:16px 4px;cursor:pointer}
+.prep input{appearance:none;flex:none;width:26px;height:26px;margin:1px 0 0;border:2.5px solid var(--teal);border-radius:5px;background:#fff;display:grid;place-items:center;cursor:pointer}
+.prep input::after{content:"";width:7px;height:13px;border:solid var(--cream);border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px);opacity:0}
+.prep input:checked{background:var(--teal)}
+.prep input:checked::after{opacity:1}
+.prep input:checked+span{color:var(--soft);text-decoration:line-through;text-decoration-color:var(--coral)}
+.prep a{color:var(--teal);font-weight:700;text-decoration-color:var(--coral)}
+@media (max-width:900px){.prep-grid{grid-template-columns:1fr}}
+
 /* Price factors */
 .price-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(32px,5vw,90px);align-items:start}
 .factors{margin:0;padding:0;list-style:none}
@@ -257,6 +295,7 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
   <div class="wrap">
     <a class="logo" href="#" aria-label="Benny's Stump Removals home"><img src="https://bennysstumpremovals.com.au/assets/bennys-website-logo.webp" alt="Benny's Stump Removals" width="92" height="64"></a>
     <nav class="nav" aria-label="Main">
+      <a href="#benefits">Why remove</a>
       <a href="#how">How it works</a>
       <a href="#results">Before and after</a>
       <a href="#yard">Your yard</a>
@@ -342,6 +381,24 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
   </ul>
 </div>
 
+<section class="sec why" id="benefits" aria-labelledby="why-h">
+  <div class="wrap why-grid">
+    <div class="intro">
+      <h2 id="why-h">Why get rid of an old stump?</h2>
+      <p>A stump left behind after a tree comes down rarely stays harmless. Here's what grinding it out gets you.</p>
+      <a class="btn btn-coral" href="#quote">Get my free quote</a>
+    </div>
+    <ul class="why-list">
+      <li><h3>Safer to walk and mow</h3><p>No more catching a toe, a mower blade or a whipper snipper line on the edge of a stump hidden in the grass.</p></li>
+      <li><h3>Your space back</h3><p>The patch can go back to lawn, a new garden bed, a path, a shed slab or paving.</p></li>
+      <li><h3>Less chance of regrowth</h3><p>Some trees keep sending up shoots from a live stump. Grinding below ground takes away the part that keeps sprouting.</p></li>
+      <li><h3>Fewer pests and fungi</h3><p>Rotting wood can attract termites, wood borers and fungi. Removing the stump removes the food source sitting in your yard.</p></li>
+      <li><h3>A tidier looking yard</h3><p>Handy if you're selling, renting out or just sick of mowing around it.</p></li>
+      <li><h3>Easier than doing it yourself</h3><p>Digging out a stump by hand or with a hired machine is hard work and risky near fences and buried services.</p></li>
+    </ul>
+  </div>
+</section>
+
 <section class="sec" id="how" aria-labelledby="how-h">
   <div class="wrap">
     <div class="intro">
@@ -416,6 +473,28 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
   </div>
 </section>
 
+<section class="sec white" id="grinding-vs-removal" aria-labelledby="cmp-h">
+  <div class="wrap">
+    <div class="intro">
+      <h2 id="cmp-h">Grinding or digging it out?</h2>
+      <p>Benny grinds stumps. For most backyards that's the quicker, tidier option, but here's how the two compare so you can decide.</p>
+    </div>
+    <div class="cmp-wrap">
+      <table class="cmp">
+        <thead><tr><th scope="col"><span class="vh">Compare</span></th><th scope="col">Stump grinding</th><th scope="col">Digging it out</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">What happens</th><td>The stump is ground into chips below ground level</td><td>The stump and root ball are dug or pulled out whole</td></tr>
+          <tr><th scope="row">Mess left behind</th><td>Chips and loose soil where the stump was</td><td>A large hole that needs filling</td></tr>
+          <tr><th scope="row">Impact on the yard</th><td>Contained to the stump area</td><td>Wider digging around the roots</td></tr>
+          <tr><th scope="row">Roots</th><td>Main root plate ground in the agreed area, outer roots stay</td><td>Most of the root system comes out</td></tr>
+          <tr><th scope="row">Access</th><td>Compact grinders can fit through side gates</td><td>Usually needs bigger machinery</td></tr>
+          <tr><th scope="row">Good for</th><td>Lawn, garden beds and most paving prep</td><td>Building footings and major excavation</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
 <section class="sec teal" id="pricing" aria-labelledby="price-h">
   <div class="wrap price-grid">
     <div class="intro">
@@ -428,6 +507,24 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
       <li><b>How many</b><span>The number of stumps and how far apart they are.</span></li>
       <li><b>Access</b><span>Gate width, steps and tight turns on the way in.</span></li>
       <li><b>Cleanup</b><span>Keep the chips for the garden, or have them taken away.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="prepare" aria-labelledby="prep-h">
+  <div class="wrap prep-grid">
+    <div class="intro">
+      <h2 id="prep-h">Getting ready for grinding day</h2>
+      <p>A few minutes of prep makes the job quicker and safer. Tick them off as you go.</p>
+    </div>
+    <ul class="prep">
+      <li><label><input type="checkbox"><span><b>Clear the way in.</b> Move bins, bikes, pots and hoses from the side path and gate.</span></label></li>
+      <li><label><input type="checkbox"><span><b>Mark what's buried.</b> Tell Benny about irrigation lines, drains, gas or power running to a shed near the stump.</span></label></li>
+      <li><label><input type="checkbox"><span><b>Not sure what's underground?</b> Lodge a free enquiry with <a href="https://www.byda.com.au/" target="_blank" rel="noopener">Before You Dig Australia</a> a few days ahead. Utilities aim to send their plans within two business days.</span></label></li>
+      <li><label><input type="checkbox"><span><b>Keep pets and kids inside.</b> Grinding throws chips, so the work area needs to stay clear.</span></label></li>
+      <li><label><input type="checkbox"><span><b>Move cars and outdoor furniture</b> away from the stump and out of the driveway if the grinder needs it.</span></label></li>
+      <li><label><input type="checkbox"><span><b>Give the neighbours a heads-up</b> if the stump is near a shared fence.</span></label></li>
+      <li><label><input type="checkbox"><span><b>Decide on the chips.</b> Keep them for garden mulch or arrange for them to be taken away.</span></label></li>
     </ul>
   </div>
 </section>
@@ -450,6 +547,8 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
       <details><summary>What affects the cost of stump grinding?</summary><p>Stump width, the number of stumps, access and the cleanup you want all affect the job. A photo of the stump next to a tape measure gives Benny a useful starting point.</p></details>
       <details><summary>Will the grinder fit through my gate?</summary><p>Photograph the narrowest point on the way to the stump. If you can, measure the clear opening and mention any steps or tight turns so Benny can check access.</p></details>
       <details><summary>Does stump grinding remove every root?</summary><p>Grinding breaks up the stump and the main root plate in the agreed area. Roots can remain beyond it. If a surface root crosses a future path, include it in the photos so Benny can assess that section when quoting.</p></details>
+      <details><summary>Will the stump grow back after grinding?</summary><p>Grinding removes the stump below ground, which is the part that usually sends up new shoots. Some trees can still sprout from roots left outside the ground area. If shoots appear, cut them back as they come up and they'll generally give up.</p></details>
+      <details><summary>How long does stump grinding take?</summary><p>It depends on the stump's size, how many there are and how easy the access is. Benny will give you an idea of timing with your quote.</p></details>
       <details><summary>What happens to the wood chips?</summary><p>Grinding leaves a mix of wood chips and soil. Tell Benny if you want to keep it for the garden or discuss taking it away, so cleanup is clear in your quote.</p></details>
       <details><summary>What if I have more than one stump?</summary><p>Include the number of stumps when you speak to Benny. A wide photo helps show how far apart they are and whether they share the same access.</p></details>
       <details><summary>Which Melbourne suburbs does Benny service?</summary><p>Benny is based in Rowville and offers stump grinding across metropolitan Melbourne, from the inner suburbs to the outer north, south, east and west. Include your suburb with your stump photo when you request a free quote.</p></details>
