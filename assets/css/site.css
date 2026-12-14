@@ -365,7 +365,7 @@ footer a{text-decoration:none;color:var(--cream)}
 footer a:hover{text-decoration:underline;text-decoration-color:var(--coral);text-underline-offset:4px}
 footer h3{color:var(--cream);font-size:1.05rem;margin-bottom:14px}
 footer ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.foot-grid{display:grid;grid-template-columns:1.4fr 1.1fr 1fr 1fr .8fr;gap:40px 44px}
+.foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr .8fr;gap:40px 56px}
 .foot-brand img{width:130px;height:auto;margin-bottom:16px}
 .foot-brand p{max-width:30em}
 .foot-grid li span{display:block;font-size:.85rem;color:#9fb0a9}
