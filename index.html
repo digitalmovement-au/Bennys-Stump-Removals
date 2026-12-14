@@ -295,21 +295,21 @@ fieldset{border:0;padding:0;margin:0 0 18px;min-width:0}
 .how li{text-align:center}
 .how .n{margin:-30px auto 0}
 .yard .in{text-align:center;align-items:center}
-.price-grid .intro{text-align:center;align-items:center!important}
-.price-grid .measure{margin-left:auto;margin-right:auto}
+.price-intro{max-width:none;text-align:center}
+.price-intro p{max-width:none}
 
 /* Price factors */
 .price-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(32px,5vw,90px);align-items:center}
-.price-grid .intro{margin:0;display:flex;flex-direction:column;align-items:flex-start}
+.price-list .btn{margin-top:28px}
 .factors{margin:0;padding:0;list-style:none}
 .factors li{display:grid;grid-template-columns:56px 180px 1fr;align-items:center;gap:20px;padding:20px 0;border-bottom:1px solid rgba(250,228,179,.25)}
 .factors li:first-child{border-top:1px solid rgba(250,228,179,.25)}
 .factors b{font-family:var(--head);font-weight:400;font-size:1.45rem;color:var(--coral)}
 .factors span{color:#e2d5b4}
-.price-grid .btn{margin:28px 0 36px}
+
 @media (max-width:900px){.price-grid{grid-template-columns:1fr}}
 .factors .ico{width:52px;height:52px;margin:0;background:var(--cream);border-radius:12px;padding:5px}
-.measure{position:relative;margin:0;max-width:460px;width:100%;border:4px solid var(--cream);border-radius:10px;overflow:hidden}
+.measure{position:relative;margin:0;max-width:none;width:100%;border:4px solid var(--cream);border-radius:10px;overflow:hidden}
 .measure img{width:100%;aspect-ratio:4/3;object-fit:cover}
 .measure svg{position:absolute;inset:0;width:100%;height:100%}
 .measure figcaption{position:absolute;left:50%;top:38%;transform:translate(-50%,-150%);background:var(--coral);color:var(--teal-dk);font-weight:800;font-size:.9rem;padding:6px 12px;border-radius:4px;white-space:nowrap}
@@ -394,7 +394,8 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
   .hero-photos{margin-left:auto;margin-right:auto;width:100%}
   .promise li{justify-content:center;text-align:left}
   .intro{text-align:center;margin-left:auto;margin-right:auto}
-  .why-grid .intro,.price-grid .intro{align-items:center}
+  .why-grid .intro{align-items:center}
+  .price-list{text-align:center}
   .why-list li{text-align:center}
   .why-list .ico{margin-left:auto;margin-right:auto}
   .how li{text-align:center}
@@ -686,23 +687,27 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 </section>
 
 <section class="sec teal" id="pricing" aria-labelledby="price-h">
-  <div class="wrap price-grid">
-    <div class="intro">
+  <div class="wrap">
+    <div class="intro price-intro">
       <h2 id="price-h">What affects the price</h2>
       <p>Every yard is different, so every job is priced from your photos. A tape measure beside the stump helps.</p>
-      <a class="btn btn-coral" href="#quote">Get my free quote</a>
+    </div>
+    <div class="price-grid">
       <figure class="measure">
         <img src="https://bennysstumpremovals.com.au/assets/stump-example.webp" alt="Stump photo with a width measurement across the cut top" loading="lazy">
         <svg viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true"><path d="M92 128H312" stroke="#fae4b3" stroke-width="4" stroke-dasharray="2 0"/><path d="M92 112v32M312 112v32" stroke="#fae4b3" stroke-width="4" stroke-linecap="round"/></svg>
         <figcaption>Measure across the cut top</figcaption>
       </figure>
-    </div>
-    <ul class="factors">
+      <div class="price-list">
+        <ul class="factors">
       <li><svg class="ico" aria-hidden="true"><use href="#i-tape"/></svg><b>Stump width</b><span>Measured across the cut top.</span></li>
       <li><svg class="ico" aria-hidden="true"><use href="#i-stumps"/></svg><b>How many</b><span>The number of stumps and how far apart they are.</span></li>
       <li><svg class="ico" aria-hidden="true"><use href="#i-gate"/></svg><b>Access</b><span>Gate width, steps and tight turns on the way in.</span></li>
       <li><svg class="ico" aria-hidden="true"><use href="#i-barrow"/></svg><b>Cleanup</b><span>Keep the chips for the garden, or have them taken away.</span></li>
     </ul>
+        <a class="btn btn-coral" href="#quote">Get my free quote</a>
+      </div>
+    </div>
   </div>
 </section>
 
