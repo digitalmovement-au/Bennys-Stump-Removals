@@ -347,6 +347,36 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 @media (max-width:760px){.to-top{bottom:calc(84px + env(safe-area-inset-bottom));width:48px;height:48px}}
 @media (prefers-reduced-motion:reduce){.to-top{transition:none}.to-top.show:hover svg{animation:none}}
 
+
+/* Mobile: centre headings, intros and cards; keep forms, tables, lists and FAQ answers left-aligned */
+@media (max-width:760px){
+  .hero-grid>div:first-child{align-items:center;text-align:center}
+  .hero h1{margin-left:auto;margin-right:auto}
+  .swoosh{margin-left:auto;margin-right:auto}
+  .hero .lede{margin-left:auto;margin-right:auto}
+  .hero-ctas{justify-content:center}
+  .hero-photos{margin-left:auto;margin-right:auto;width:100%}
+  .promise ul{flex-direction:column;align-items:center;text-align:center;gap:6px}
+  .promise li{flex-direction:column;align-items:center;gap:0}
+  .intro{text-align:center;margin-left:auto;margin-right:auto}
+  .why-grid .intro,.price-grid .intro{align-items:center}
+  .why-list li{text-align:center}
+  .why-list .ico{margin-left:auto;margin-right:auto}
+  .how li{text-align:center}
+  .how .n{margin:-30px auto 0}
+  .yard .in{text-align:center;align-items:center}
+  .ba-grid>div:last-child{text-align:center}
+  .finish{text-align:left}
+  .measure{margin-left:auto;margin-right:auto}
+  .area,.ask{text-align:center}
+  .ask{flex-direction:column}
+  .quote h2,.quote .sub{text-align:center}
+  .foot-grid{text-align:center}
+  .foot-brand img{margin-left:auto;margin-right:auto}
+  .foot-brand p{margin:0 auto}
+  .foot-base{justify-content:center;text-align:center}
+}
+
 /* Mobile action bar */
 .mbar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:none;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--teal-dk);border-top:2px solid var(--coral)}
 .mbar .btn{flex:1;padding:15px 10px;font-size:1rem}
