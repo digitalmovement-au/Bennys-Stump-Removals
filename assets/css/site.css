@@ -831,3 +831,9 @@ summary{font-size:1.18rem}
 .map-embed{position:absolute;inset:0;width:100%;height:100%;border:0}
 .map-band .btn{margin-top:8px}
 @media (max-width:900px){.map-row{grid-template-columns:1fr}.map-band .m-media{order:2}.map-box{aspect-ratio:4/3}}
+
+/* Full-width map */
+.map-band{padding-bottom:0}
+.map-band .intro .btn{margin-top:22px}
+.map-full{position:relative;margin-top:clamp(32px,4vw,52px);height:clamp(340px,34vw,480px);border-top:6px solid var(--coral)}
+.map-full .map-embed{position:absolute;inset:0;width:100%;height:100%;border:0}
