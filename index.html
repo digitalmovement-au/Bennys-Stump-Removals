@@ -171,10 +171,10 @@ fieldset{border:0;padding:0;margin:0 0 18px;min-width:0}
 .field input[type=text]:focus{outline:none;border-color:var(--teal)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media (max-width:440px){.two{grid-template-columns:1fr}}
-.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(86px,1fr));gap:8px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px}
 .opts label{position:relative}
 .opts input{position:absolute;opacity:0}
-.opts span{display:block;text-align:center;padding:11px 8px;border:2px solid var(--rule);border-radius:6px;background:#fff;font-weight:600;font-size:.95rem;cursor:pointer}
+.opts span{display:block;text-align:center;white-space:nowrap;padding:11px 6px;border:2px solid var(--rule);border-radius:6px;background:#fff;font-weight:600;font-size:.95rem;cursor:pointer}
 .opts input:checked+span{background:var(--teal);border-color:var(--teal);color:var(--cream)}
 .opts input:focus-visible+span{outline:3px solid var(--coral);outline-offset:2px}
 .quote .btn{width:100%;margin-top:4px;font-size:1.1rem;padding:19px 24px}
@@ -380,7 +380,7 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .to-top svg{width:24px;height:24px}
 .to-top.show:hover svg{animation:nudge .6s ease-in-out infinite}
 @keyframes nudge{50%{transform:translateY(-3px)}}
-@media (max-width:760px){.to-top{bottom:calc(96px + env(safe-area-inset-bottom));width:46px;height:46px}}
+@media (max-width:760px){.to-top{bottom:calc(104px + env(safe-area-inset-bottom));width:46px;height:46px}}
 @media (prefers-reduced-motion:reduce){.to-top{transition:none}.to-top.show:hover svg{animation:none}}
 
 
