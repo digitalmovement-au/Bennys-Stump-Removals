@@ -688,3 +688,6 @@ h1,h2,h3,.finish dt,.factors b,.th-in>span,.cmp tbody th,.p-txt b,.how .cam{text
 .sub .sub-all{margin-top:6px;border-top:1px solid rgba(250,228,179,.15);border-radius:0 0 8px 8px;font-weight:800;font-size:.9rem;text-transform:uppercase;letter-spacing:.08em;color:var(--coral)}
 .mnav a.m-sub{font-size:.85rem;color:#e2d5b4;padding:11px 0;letter-spacing:.06em}
 .mnav a.m-sub::before{content:"› ";color:var(--coral)}
+/* Menu items match the header phone number size */
+.nav{font-size:1.15rem;letter-spacing:.03em;gap:24px}
+.sub{font-size:1rem}
