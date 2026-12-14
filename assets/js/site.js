@@ -108,6 +108,17 @@
   window.addEventListener('resize',function(){if(window.innerWidth>1180)setMenu(false)});
   }
 
+  // Services submenu: click/keyboard toggle (hover handled in CSS)
+  document.querySelectorAll('.has-sub').forEach(function(item){
+    var btn=item.querySelector('.sub-toggle');
+    if(!btn)return;
+    function set(o){item.classList.toggle('open',o);btn.setAttribute('aria-expanded',o);}
+    btn.addEventListener('click',function(e){e.stopPropagation();set(!item.classList.contains('open'))});
+    document.addEventListener('click',function(e){if(!item.contains(e.target))set(false)});
+    item.addEventListener('keydown',function(e){if(e.key==='Escape'){set(false);btn.focus();}});
+    item.addEventListener('mouseleave',function(){set(false)});
+  });
+
   // Tabs (FAQ topics)
   document.querySelectorAll('[role=tablist]').forEach(function(list){
     var tabs=[].slice.call(list.querySelectorAll('[role=tab]'));

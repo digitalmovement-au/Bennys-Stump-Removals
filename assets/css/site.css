@@ -670,3 +670,21 @@ h1,h2,h3,.finish dt,.factors b,.th-in>span,.cmp tbody th,.p-txt b,.how .cam{text
 @media (max-width:760px){.ticks.five-row{grid-template-columns:1fr 1fr}}
 @media (max-width:480px){.ticks.five-row{grid-template-columns:1fr}}
 .tab{text-transform:capitalize}
+
+/* Services submenu */
+.nav{align-items:center}
+.nav-item{position:relative;display:flex;align-items:center;gap:4px}
+.sub-toggle{border:0;background:transparent;color:var(--cream);padding:6px 4px;cursor:pointer;display:grid;place-items:center;border-radius:6px}
+.sub-toggle svg{width:12px;height:8px;transition:transform .2s}
+.has-sub:hover .sub-toggle svg,.has-sub.open .sub-toggle svg{transform:rotate(180deg)}
+.sub{position:absolute;top:calc(100% + 14px);left:-22px;min-width:310px;padding:10px;background:var(--teal);border:2px solid rgba(250,228,179,.2);border-radius:12px;box-shadow:8px 8px 0 var(--coral),0 18px 30px -10px rgba(0,0,0,.4);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .18s,transform .18s,visibility .18s;z-index:80;text-transform:none;letter-spacing:0}
+.sub::before{content:"";position:absolute;left:0;right:0;top:-16px;height:16px}
+.has-sub:hover .sub,.has-sub:focus-within .sub,.has-sub.open .sub{opacity:1;visibility:visible;transform:none}
+.sub a{display:block;padding:11px 14px;border-radius:8px;text-decoration:none!important;color:var(--cream)}
+.sub a b{display:block;font-size:.98rem;font-weight:800;text-transform:capitalize}
+.sub a small{display:block;font-size:.85rem;color:#cbbf9f;font-weight:500;margin-top:2px}
+.sub a:hover,.sub a:focus-visible{background:rgba(250,228,179,.1)}
+.sub a:hover b{color:var(--coral)}
+.sub .sub-all{margin-top:6px;border-top:1px solid rgba(250,228,179,.15);border-radius:0 0 8px 8px;font-weight:800;font-size:.9rem;text-transform:uppercase;letter-spacing:.08em;color:var(--coral)}
+.mnav a.m-sub{font-size:.85rem;color:#e2d5b4;padding:11px 0;letter-spacing:.06em}
+.mnav a.m-sub::before{content:"› ";color:var(--coral)}
