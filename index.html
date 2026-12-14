@@ -210,12 +210,23 @@ details p{color:var(--soft);max-width:62ch;padding-bottom:8px}
 .final .btns{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
 
 /* Footer */
-footer{background:var(--teal-dk);color:#cbbf9f;padding:36px 0 110px;font-size:.95rem}
-footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center;justify-content:space-between}
+footer{background:var(--teal-dk);color:#cbbf9f;padding:64px 0 110px;font-size:.98rem}
 footer p{margin:0}
-footer nav{display:flex;flex-wrap:wrap;gap:22px}
-footer a{text-decoration:none}
-footer a:hover{color:var(--cream);text-decoration:underline}
+footer a{text-decoration:none;color:var(--cream)}
+footer a:hover{text-decoration:underline;text-decoration-color:var(--coral);text-underline-offset:4px}
+footer h3{color:var(--cream);font-size:1.05rem;margin-bottom:14px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.foot-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr .8fr;gap:40px 56px}
+.foot-brand img{width:130px;height:auto;margin-bottom:16px}
+.foot-brand p{max-width:30em}
+.foot-grid li span{display:block;font-size:.85rem;color:#9fb0a9}
+.foot-grid li a{font-weight:700;font-size:1.08rem}
+.social a{font-weight:600}
+.foot-base{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;margin-top:48px;padding-top:22px;border-top:1px solid rgba(250,228,179,.15);font-size:.92rem}
+.foot-base nav{display:flex;gap:22px}
+.foot-base a{color:#cbbf9f}
+@media (max-width:1000px){.foot-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.foot-grid{grid-template-columns:1fr}}
 @media (min-width:761px){footer{padding-bottom:36px}}
 
 /* Mobile action bar */
@@ -444,11 +455,36 @@ footer a:hover{color:var(--cream);text-decoration:underline}
 </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <p>Benny's Stump Removals. Based in Rowville, serving Melbourne.</p>
+<footer id="contact">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <img src="https://bennysstumpremovals.com.au/assets/bennys-website-logo.webp" alt="Benny's Stump Removals" width="130" height="90" loading="lazy">
+      <p>Stump grinding across Melbourne. Free photo quotes with a same-day reply. Public liability insured.</p>
+    </div>
+    <div>
+      <h3>Contact Benny</h3>
+      <ul>
+        <li><span>Call</span><a href="tel:+61421451402">0421 451 402</a></li>
+        <li><span>Text photos</span><a href="sms:+61421451402">0421 451 402</a></li>
+        <li><span>Quote form</span><a href="#quote">Get a free quote</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Service area</h3>
+      <p>Based in Rowville, VIC.<br>Servicing metropolitan Melbourne: inner suburbs and the outer north, south, east and west.</p>
+    </div>
+    <div>
+      <h3>Follow Benny</h3>
+      <ul class="social">
+        <li><a href="https://www.instagram.com/bennysstumpremovals/" rel="noopener" target="_blank">Instagram</a></li>
+        <li><a href="https://www.facebook.com/profile.php?id=61597413898565" rel="noopener" target="_blank">Facebook</a></li>
+        <li><a href="https://www.youtube.com/@bennysstumpremovals" rel="noopener" target="_blank">YouTube</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap foot-base">
+    <p>&copy; <span id="yr">2026</span> Benny's Stump Removals</p>
     <nav aria-label="Footer">
-      <a href="tel:0421451402">0421 451 402</a>
       <a href="https://bennysstumpremovals.com.au/privacy/">Privacy</a>
       <a href="#">Back to top</a>
     </nav>
@@ -474,6 +510,7 @@ footer a:hover{color:var(--cream);text-decoration:underline}
     });
   });
 
+  var y=document.getElementById("yr");if(y)y.textContent=new Date().getFullYear();
   document.getElementById('quote').addEventListener('submit',function(e){
     e.preventDefault();
     var f=e.target, sub=f.suburb.value.trim(), err=document.getElementById('err');
