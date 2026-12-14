@@ -62,7 +62,7 @@
 </script>
 <link rel="stylesheet" href="../assets/css/site.css">
 </head>
-<body class="inner">
+<body class="inner contact">
 <a class="skip" href="#main">Skip to content</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
@@ -118,13 +118,47 @@
       <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Contact</span></nav>
       <h1 id="ph-h">Contact Benny</h1>
       <svg class="swoosh" viewBox="0 0 420 24" aria-hidden="true"><path pathLength="1" d="M4 17C90 8 230 4 416 9" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"/></svg>
-      <p class="ph-lede">The quickest way to a price is two photos and your suburb. Call, text, email or use the form below, and you'll hear back the same day.</p>
-      <div class="hero-ctas">
-        <a class="btn btn-coral" href="#quote">Get my free quote</a>
-        <a class="btn btn-line" href="tel:0421451402">Call Benny</a>
-      </div>
+      <p class="ph-lede">Fill in the form and add your photos, or call, text or email Benny. Either way you'll hear back the same day.</p>
+      <p class="ph-call">Rather talk? Call <a href="tel:0421451402">0421 451 402</a></p>
     </div>
-    <figure class="ph-art"><img src="https://bennysstumpremovals.com.au/assets/access-example.webp" alt="Narrow entrance between an open gate and a fence post" width="480" height="360"><img class="ph-kooka" src="https://bennysstumpremovals.com.au/assets/perched-kooka.webp" alt="" width="90" height="90"></figure>
+    <form class="quote qform" id="quote" novalidate aria-labelledby="qh">
+      <img class="kooka" src="https://bennysstumpremovals.com.au/assets/perched-kooka.webp" alt="" width="100" height="100">
+      <h2 id="qh">Get a free quote</h2>
+      <p class="sub">Answer a few questions, then add your two photos to the text that opens.</p>
+      <div class="two">
+        <div class="field"><label for="name">Your name</label><input type="text" id="name" name="name" autocomplete="given-name"></div>
+        <div class="field"><label for="suburb">Suburb</label><input type="text" id="suburb" name="suburb" autocomplete="address-level2" required></div>
+      </div>
+      <fieldset class="field">
+        <legend>How many stumps?</legend>
+        <div class="opts n3">
+          <label><input type="radio" name="count" value="1 stump" checked><span>Just one</span></label>
+          <label><input type="radio" name="count" value="2 to 3 stumps"><span>2 to 3</span></label>
+          <label><input type="radio" name="count" value="4 or more stumps"><span>4 or more</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="field">
+        <legend>How do you get to it?</legend>
+        <div class="opts n4">
+          <label><input type="radio" name="access" value="open access"><span>Wide open</span></label>
+          <label><input type="radio" name="access" value="through a narrow side gate"><span>Side gate</span></label>
+          <label><input type="radio" name="access" value="with steps or tight turns"><span>Tight turns</span></label>
+          <label><input type="radio" name="access" value="access not sure" checked><span>Not sure</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="field">
+        <legend>What's going there after?</legend>
+        <div class="opts n4">
+          <label><input type="radio" name="next" value="lawn"><span>Lawn</span></label>
+          <label><input type="radio" name="next" value="garden bed"><span>Garden</span></label>
+          <label><input type="radio" name="next" value="paving"><span>Paving</span></label>
+          <label><input type="radio" name="next" value="not decided yet" checked><span>Not sure</span></label>
+        </div>
+      </fieldset>
+      <button class="btn btn-coral" type="submit">Text Benny my details</button>
+      <p class="err" role="alert">Add your suburb so Benny knows where the job is.</p>
+      <p class="fine">This opens your messaging app with your answers filled in. Attach your photos and hit send. On a computer? Text <a href="sms:0421451402">0421 451 402</a> from your phone instead.</p>
+    </form>
   </div>
 </section>
 
@@ -148,12 +182,12 @@
 
 <section class="final" id="get-quote" aria-labelledby="final-h">
   <div class="wrap final-grid">
-    <form class="quote qform" id="quote" novalidate aria-labelledby="qh">
-        <h2 id="qh">Get a free quote</h2>
+    <form class="quote qform" id="quote2" novalidate aria-labelledby="qh2">
+        <h2 id="qh2">Get a free quote</h2>
         <p class="sub">Answer a few questions, then add your two photos to the text that opens.</p>
         <div class="two">
-          <div class="field"><label for="name">Your name</label><input type="text" id="name" name="name" autocomplete="given-name"></div>
-          <div class="field"><label for="suburb">Suburb</label><input type="text" id="suburb" name="suburb" autocomplete="address-level2" required></div>
+          <div class="field"><label for="name2">Your name</label><input type="text" id="name2" name="name" autocomplete="given-name"></div>
+          <div class="field"><label for="suburb2">Suburb</label><input type="text" id="suburb2" name="suburb" autocomplete="address-level2" required></div>
         </div>
         <fieldset class="field">
           <legend>How many stumps?</legend>
