@@ -691,3 +691,5 @@ h1,h2,h3,.finish dt,.factors b,.th-in>span,.cmp tbody th,.p-txt b,.how .cam{text
 /* Menu items match the header phone number size */
 .nav{font-size:1.15rem;letter-spacing:.03em;gap:24px}
 .sub{font-size:1rem}
+/* Centre the menu between the logo and the call/quote buttons on bigger screens */
+@media (min-width:1341px){.nav{flex:1;justify-content:center;margin-left:0}.top>.wrap{gap:24px}}
