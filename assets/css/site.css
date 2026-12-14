@@ -659,3 +659,13 @@ h1,h2,h3,.finish dt,.factors b,.th-in>span,.cmp tbody th,.p-txt b,.how .cam{text
   .faq-tabs .tab{justify-content:center;text-align:center;padding:12px 10px;font-size:.92rem}
   .faq-tabs .tab::after{display:none}
 }
+/* Section intros run full width */
+.intro,.intro p{max-width:none}
+/* One-row ticks cards */
+.ticks.five-row{grid-template-columns:repeat(5,1fr);gap:16px}
+.ticks.five-row li{padding:58px 18px 20px;text-align:center}
+.ticks.five-row li::before{left:50%;top:18px;transform:translateX(-50%);width:30px;height:30px;background-size:18px}
+.ticks.five-row li b{display:block;margin-bottom:4px}
+@media (max-width:1100px){.ticks.five-row{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:760px){.ticks.five-row{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.ticks.five-row{grid-template-columns:1fr}}
