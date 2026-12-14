@@ -246,8 +246,7 @@ fieldset{border:0;padding:0;margin:0 0 18px;min-width:0}
 .faq-grid{display:grid;grid-template-columns:.75fr 1.25fr;gap:clamp(32px,5vw,90px);align-items:stretch}
 .faq-grid>div:first-child{display:flex;flex-direction:column}
 .faq-grid .area{flex:1;display:flex;flex-direction:column}
-.faq-grid .area img{aspect-ratio:16/7!important}
-.faq-grid .area p{margin-bottom:auto}
+.faq-grid .area img{flex:1 1 0;min-height:170px;height:0;aspect-ratio:auto!important;object-fit:cover}
 .faq-grid .intro{margin:0}
 .area{margin-top:34px;background:var(--paper);border-radius:10px;border:2px solid var(--rule);overflow:hidden;padding:0 0 22px}
 .area img{width:100%;aspect-ratio:16/8;object-fit:cover;margin-bottom:18px;border-bottom:2px solid var(--rule)}
