@@ -106,7 +106,11 @@ p{margin:0 0 1em}
 .hero{position:relative;overflow:hidden;isolation:isolate}
 .hero-grid{position:relative;z-index:2}
 .chips{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
-.wheel{position:absolute;z-index:1;width:clamp(150px,13vw,210px);left:50%;bottom:0;transform:translate(-50%,50%);filter:drop-shadow(0 6px 0 rgba(0,0,0,.25))}
+.grind{position:absolute;z-index:1;left:50%;bottom:-4px;width:clamp(230px,19vw,300px);aspect-ratio:260/150;transform:translateX(-62%)}
+.grind .stump{position:absolute;inset:0;width:100%;height:100%;animation:shake .12s linear infinite}
+.grind .wheel{position:absolute;width:52%;right:-26%;top:-30%;filter:drop-shadow(0 6px 0 rgba(0,0,0,.25));animation:chatter .18s linear infinite}
+@keyframes shake{0%,100%{transform:translate(0,0)}25%{transform:translate(.6px,-.4px)}75%{transform:translate(-.6px,.4px)}}
+@keyframes chatter{0%,100%{transform:translate(0,0)}50%{transform:translate(-1.5px,1px)}}
 .wheel-spin{transform-origin:100px 100px;animation:spin .55s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .hero h1 .w{display:inline-block;opacity:0;transform:translateY(.55em) rotate(4deg);animation:wordIn .7s cubic-bezier(.2,.9,.25,1.25) forwards;animation-delay:calc(.12s + var(--i) * .09s)}
@@ -129,9 +133,9 @@ p{margin:0 0 1em}
 @keyframes bob{0%,80%,100%{transform:none}86%{transform:translateY(-6px) rotate(-4deg)}92%{transform:rotate(3deg)}}
 .btn-coral.pulse{animation:pulse 2.6s 2.5s ease-in-out infinite}
 @keyframes pulse{0%,70%,100%{box-shadow:0 4px 0 var(--coral-dk),0 0 0 0 rgba(244,107,71,.55)}35%{box-shadow:0 4px 0 var(--coral-dk),0 0 0 14px rgba(244,107,71,0)}}
-@media (max-width:980px){.wheel{left:auto;right:-40px;transform:translateY(50%)}}
+@media (max-width:980px){.grind{left:auto;right:56px;transform:none;width:200px}}
 @media (prefers-reduced-motion:reduce){
-  .hero h1 .w,.swoosh path,.hero .lede,.hero-ctas,.hero .small,.hero-photos figure,.hero .quote,.quote .kooka,.wheel-spin,.btn-coral.pulse{animation:none!important;opacity:1!important;stroke-dashoffset:0}
+  .hero h1 .w,.swoosh path,.hero .lede,.hero-ctas,.hero .small,.hero-photos figure,.hero .quote,.quote .kooka,.wheel-spin,.grind .stump,.grind .wheel,.btn-coral.pulse{animation:none!important;opacity:1!important;stroke-dashoffset:0}
   .hero h1 .w{transform:none}
   .hero-photos figure:first-child{transform:rotate(-3deg)}.hero-photos figure:last-child{transform:rotate(2.5deg)}
 }
@@ -432,7 +436,17 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 <main>
 <section class="hero" aria-labelledby="h1">
   <canvas class="chips" aria-hidden="true"></canvas>
-  <svg class="wheel" viewBox="0 0 200 200" aria-hidden="true">
+  <div class="grind" aria-hidden="true">
+    <svg class="stump" viewBox="0 0 260 150">
+      <path d="M38 150c6-20 14-34 18-62h148c4 28 12 42 18 62z" fill="#f46b47" stroke="#063540" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M8 150c18-6 30-14 42-30M252 150c-18-6-30-14-42-30" fill="none" stroke="#063540" stroke-width="5" stroke-linecap="round"/>
+      <path d="M82 96c-2 20-6 36-12 54M118 96c0 20-2 36-4 54M152 96c2 18 4 36 2 54M186 96c4 20 8 34 14 54" fill="none" stroke="#063540" stroke-width="4" stroke-linecap="round"/>
+      <ellipse cx="130" cy="88" rx="76" ry="22" fill="#fae4b3" stroke="#063540" stroke-width="5"/>
+      <ellipse cx="130" cy="88" rx="54" ry="15" fill="none" stroke="#f46b47" stroke-width="3"/>
+      <ellipse cx="130" cy="88" rx="32" ry="9" fill="none" stroke="#f46b47" stroke-width="3"/>
+      <ellipse cx="130" cy="88" rx="10" ry="3" fill="#f46b47"/>
+    </svg>
+    <svg class="wheel" viewBox="0 0 200 200" aria-hidden="true">
     <g class="wheel-spin">
       <circle cx="100" cy="100" r="78" fill="#f46b47" stroke="#063540" stroke-width="6"/>
       <g fill="#fae4b3" stroke="#063540" stroke-width="4" stroke-linejoin="round">
@@ -443,6 +457,7 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
       <circle cx="100" cy="100" r="7" fill="#fae4b3"/>
     </g>
   </svg>
+  </div>
   <div class="wrap hero-grid">
     <div>
       <h1 id="h1" aria-label="Got a stump in the way?"><span class="w" style="--i:0" aria-hidden="true">Got</span> <span class="w" style="--i:1" aria-hidden="true">a</span> <span class="w" style="--i:2" aria-hidden="true">stump</span> <span class="w" style="--i:3" aria-hidden="true">in</span> <span class="w" style="--i:4" aria-hidden="true">the</span> <span class="w" style="--i:5" aria-hidden="true">way?</span></h1>
@@ -811,30 +826,39 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
   });
 
 
-  // Wood chips sprayed by the grinder wheel
+  // Wood chips and sawdust thrown off where the wheel bites into the stump
   (function(){
-    var hero=document.querySelector('.hero'), cv=hero.querySelector('.chips'), wheel=hero.querySelector('.wheel');
+    var hero=document.querySelector('.hero'), cv=hero.querySelector('.chips'), wheel=hero.querySelector('.grind .wheel');
     if(!cv||!cv.getContext||window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var ctx=cv.getContext('2d'), dpr=Math.min(2,window.devicePixelRatio||1), W=0,H=0, parts=[], running=false, t0=performance.now();
-    var cols=['#fae4b3','#e9c98f','#f46b47','#c98a4b','#fdf4de'];
+    var ctx=cv.getContext('2d'), dpr=Math.min(2,window.devicePixelRatio||1), W=0,H=0, chips=[], dust=[], running=false;
+    var wood=['#c9925a','#b07a45','#dcae74','#8a5a32','#e6c08a'];
     function size(){var r=hero.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);}
-    function origin(){var hr=hero.getBoundingClientRect(),wr=wheel.getBoundingClientRect();return{x:wr.left-hr.left+wr.width/2,y:wr.top-hr.top+wr.height*.08};}
-    function emit(n,power){var o=origin();for(var i=0;i<n;i++){var a=(-90+(Math.random()-.5)*110)*Math.PI/180,v=(6+Math.random()*9)*power;
-      parts.push({x:o.x+(Math.random()-.5)*30,y:o.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,r:Math.random()*6.28,vr:(Math.random()-.5)*.5,w:3+Math.random()*7,h:2+Math.random()*3,c:cols[(Math.random()*cols.length)|0],life:0,max:70+Math.random()*60});}}
-    function frame(now){
+    function contact(){var hr=hero.getBoundingClientRect(),wr=wheel.getBoundingClientRect();return{x:wr.left-hr.left+wr.width*.2,y:wr.top-hr.top+wr.height*.62};}
+    function chip(){var o=contact(),a=(-150+Math.random()*75)*Math.PI/180,v=3+Math.random()*7;
+      // irregular shard: 4-6 jagged points around a stretched centre
+      var n=4+((Math.random()*3)|0),len=4+Math.random()*9,wid=1.5+Math.random()*3,pts=[];
+      for(var i=0;i<n;i++){var t=i/n*6.283;pts.push([Math.cos(t)*len*(.6+Math.random()*.5),Math.sin(t)*wid*(.6+Math.random()*.6)]);}
+      chips.push({x:o.x,y:o.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,r:Math.random()*6.28,vr:(Math.random()-.5)*.35,pts:pts,len:len,c:wood[(Math.random()*wood.length)|0],life:0,max:60+Math.random()*50});}
+    function puff(){var o=contact(),a=(-160+Math.random()*100)*Math.PI/180,v=.6+Math.random()*1.8;
+      dust.push({x:o.x,y:o.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-.3,s:6+Math.random()*10,life:0,max:50+Math.random()*40});}
+    function frame(){
       if(!running) return;
-      var el=now-t0;
-      if(el<1600) emit(9,1.25); else if(Math.random()<.55) emit(1+((Math.random()*2)|0),1);
+      if(Math.random()<.8) chip(); if(Math.random()<.5) chip(); if(Math.random()<.6) puff();
       ctx.clearRect(0,0,W,H);
-      for(var i=parts.length-1;i>=0;i--){var p=parts[i];p.vy+=.32;p.vx*=.992;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.life++;
-        if(p.life>p.max||p.y>H+20){parts.splice(i,1);continue;}
-        ctx.save();ctx.globalAlpha=Math.max(0,1-p.life/p.max);ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.c;ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);ctx.restore();}
+      for(var i=dust.length-1;i>=0;i--){var d=dust[i];d.x+=d.vx;d.y+=d.vy;d.vx*=.97;d.vy*=.97;d.s+=.35;d.life++;
+        if(d.life>d.max){dust.splice(i,1);continue;}
+        ctx.globalAlpha=.16*(1-d.life/d.max);ctx.fillStyle='#e6c08a';ctx.beginPath();ctx.arc(d.x,d.y,d.s,0,6.283);ctx.fill();}
+      for(var j=chips.length-1;j>=0;j--){var p=chips[j];p.vy+=.28;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.life++;
+        if(p.life>p.max||p.y>H+20){chips.splice(j,1);continue;}
+        ctx.save();ctx.globalAlpha=Math.min(1,(p.max-p.life)/20);ctx.translate(p.x,p.y);ctx.rotate(p.r);
+        ctx.fillStyle=p.c;ctx.beginPath();ctx.moveTo(p.pts[0][0],p.pts[0][1]);for(var k=1;k<p.pts.length;k++)ctx.lineTo(p.pts[k][0],p.pts[k][1]);ctx.closePath();ctx.fill();
+        ctx.strokeStyle='rgba(90,55,25,.55)';ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(-p.len*.5,0);ctx.lineTo(p.len*.5,0);ctx.stroke();
+        ctx.restore();}
+      ctx.globalAlpha=1;
       requestAnimationFrame(frame);
     }
     size();window.addEventListener('resize',size);
     new IntersectionObserver(function(es){var v=es[0].isIntersecting;if(v&&!running){running=true;requestAnimationFrame(frame);}else if(!v){running=false;}}).observe(hero);
-    // extra burst when someone taps the main buttons
-    hero.querySelectorAll('.btn').forEach(function(b){b.addEventListener('pointerenter',function(){emit(25,1.3)})});
   })();
 
   // Floating call button hides over the closing call section and footer
