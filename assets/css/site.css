@@ -817,3 +817,9 @@ summary{font-size:1.18rem}
   .map-wrap{height:auto;padding-top:0;padding-bottom:0}
   .map-card{max-width:none;width:100%;margin:-40px 0 28px;box-shadow:6px 6px 0 var(--coral)}
 }
+@media (min-width:701px){
+  .map-frame{left:auto;right:0;width:62%}
+  .map-sec::before{content:"";position:absolute;left:38%;top:0;bottom:0;width:6px;background:var(--coral);z-index:1}
+  .map-card{box-shadow:none;border:0;padding:0;max-width:min(420px,32vw);background:transparent}
+  .map-card h2{font-size:clamp(1.8rem,2.8vw,2.6rem)}
+}
