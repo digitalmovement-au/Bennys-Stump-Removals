@@ -750,3 +750,4 @@ h1,h2,h3,.finish dt,.factors b,.th-in>span,.cmp tbody th,.p-txt b,.how .cam{text
 .doc-contact{list-style:none;padding:18px 22px!important;background:var(--paper);border:2px solid var(--rule);border-radius:10px}
 .doc-contact b{color:var(--text)}
 @media (max-width:860px){.doc-grid{grid-template-columns:1fr}.doc-toc{position:static}}
+.doc-n{color:inherit}
