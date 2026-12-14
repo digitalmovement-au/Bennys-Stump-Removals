@@ -184,9 +184,15 @@ fieldset{border:0;padding:0;margin:0 0 18px;min-width:0}
 
 /* Promise strip */
 .promise{background:var(--coral);color:var(--teal-dk)}
-.promise ul{list-style:none;margin:0 auto;padding:22px var(--pad);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;font-weight:800;font-size:1.08rem}
-.promise li{display:flex;gap:10px;align-items:baseline}
-.promise small{font-weight:500;font-size:.95rem}
+.promise ul{list-style:none;margin:0 auto;padding:clamp(22px,2.6vw,34px) var(--pad);display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.promise li{display:flex;align-items:center;gap:16px;justify-content:center}
+.promise li+li{border-left:2px solid rgba(6,53,64,.22)}
+.p-ico{flex:none;width:56px;height:56px;border-radius:50%;background:var(--teal);color:var(--cream);display:grid;place-items:center;border:3px solid var(--cream)}
+.p-ico svg{width:27px;height:27px}
+.p-txt{display:flex;flex-direction:column;line-height:1.2}
+.p-txt b{font:400 clamp(1.35rem,1.8vw,1.7rem)/1.1 var(--head);letter-spacing:.01em}
+.p-txt span{font-weight:600;font-size:clamp(.98rem,1.1vw,1.08rem);margin-top:4px}
+@media (max-width:900px){.promise ul{grid-template-columns:1fr;gap:0;padding-top:10px;padding-bottom:10px}.promise li{justify-content:flex-start;padding:14px 0}.promise li+li{border-left:0;border-top:2px solid rgba(6,53,64,.22)}}
 
 /* Generic section spacing */
 .sec{padding:clamp(64px,8vw,120px) 0}
@@ -375,8 +381,7 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
   .hero .lede{margin-left:auto;margin-right:auto}
   .hero-ctas{justify-content:center}
   .hero-photos{margin-left:auto;margin-right:auto;width:100%}
-  .promise ul{flex-direction:column;align-items:center;text-align:center;gap:6px}
-  .promise li{flex-direction:column;align-items:center;gap:0}
+  .promise li{justify-content:center;text-align:left}
   .intro{text-align:center;margin-left:auto;margin-right:auto}
   .why-grid .intro,.price-grid .intro{align-items:center}
   .why-list li{text-align:center}
@@ -539,9 +544,18 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 
 <div class="promise">
   <ul class="wrap">
-    <li>Free photo quotes <small>Know the price before you book</small></li>
-    <li>Same-day reply <small>Guaranteed</small></li>
-    <li>Public liability insured <small>Details on request</small></li>
+    <li>
+      <span class="p-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span>
+      <span class="p-txt"><b>Free photo quotes</b><span>Know the price before you book</span></span>
+    </li>
+    <li>
+      <span class="p-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>
+      <span class="p-txt"><b>Same-day reply</b><span>Guaranteed, every enquiry</span></span>
+    </li>
+    <li>
+      <span class="p-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></span>
+      <span class="p-txt"><b>Public liability insured</b><span>Details available on request</span></span>
+    </li>
   </ul>
 </div>
 
