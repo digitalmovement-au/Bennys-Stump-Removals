@@ -550,3 +550,13 @@ h1,h2,h3,.finish dt,.factors b,.th-in>span,.cmp tbody th,.p-txt b,.how .cam{text
 .contact .page-hero .quote{margin-top:56px}
 @media (max-width:980px){.contact .ph-lede{margin-bottom:10px}.contact .page-hero .quote{margin-top:64px}}
 @media (min-width:981px){.contact .ph-grid{align-items:start}.contact .ph-grid>div:first-child{padding-top:40px}}
+
+.ph-contact{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:12px;max-width:420px}
+.ph-contact a{display:flex;align-items:center;gap:14px;padding:12px 14px;border:2px solid rgba(250,228,179,.25);border-radius:10px;text-decoration:none;color:var(--cream);transition:border-color .15s,background .15s}
+.ph-contact a:hover{border-color:var(--coral);background:rgba(244,107,71,.08)}
+.ph-contact .c-ico{width:46px;height:46px;margin:0;flex:none;background:var(--coral);color:var(--teal-dk);border:0;box-shadow:none}
+.ph-contact .c-ico svg{width:22px;height:22px}
+.ph-contact small{display:block;color:#cbbf9f;font-weight:600;font-size:.85rem}
+.ph-contact b{font-size:1.08rem;word-break:break-word}
+@media (max-width:980px){.ph-contact{margin:0 auto;text-align:left}}
+@media (max-width:980px){.contact .ph-contact{display:none}}
