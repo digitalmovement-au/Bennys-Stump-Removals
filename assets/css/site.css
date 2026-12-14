@@ -559,4 +559,10 @@ h1,h2,h3,.finish dt,.factors b,.th-in>span,.cmp tbody th,.p-txt b,.how .cam{text
 .ph-contact small{display:block;color:#cbbf9f;font-weight:600;font-size:.85rem}
 .ph-contact b{font-size:1.08rem;word-break:break-word}
 @media (max-width:980px){.ph-contact{margin:0 auto;text-align:left}}
-@media (max-width:980px){.contact .ph-contact{display:none}}
+@media (max-width:980px){
+  .contact .ph-grid{display:flex;flex-direction:column}
+  .contact .ph-grid>div:first-child{display:contents}
+  .contact .crumbs,.contact .page-hero h1,.contact .page-hero .swoosh,.contact .ph-lede{order:0}
+  .contact .page-hero .quote{order:1}
+  .contact .ph-contact{order:2;margin-top:24px;width:100%}
+}
