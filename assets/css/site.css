@@ -577,3 +577,21 @@ h1,h2,h3,.finish dt,.factors b,.th-in>span,.cmp tbody th,.p-txt b,.how .cam{text
 .page-hero .grind{width:clamp(200px,16vw,260px)}
 @media (max-width:980px){.page-hero{padding-bottom:clamp(170px,40vw,230px)}.contact .page-hero{padding-bottom:clamp(170px,40vw,230px)}}
 @media (prefers-reduced-motion:reduce){.page-hero .ph-lede,.page-hero .ph-contact,.page-hero .crumbs{animation:none;opacity:1}}
+
+/* Consistent centring: section titles, intros, cards and their buttons (all pages, all sizes) */
+.intro{text-align:center;margin-left:auto;margin-right:auto}
+.why-grid .intro,.price-grid .intro{align-items:center}
+.why-grid .sticker{margin-left:auto;margin-right:auto}
+.why-list li{text-align:center}
+.why-list .ico{margin-left:auto;margin-right:auto}
+.ba-grid>div:last-child{text-align:center}
+.finish{text-align:left}
+.price-list{text-align:center}
+.factors{text-align:left}
+.prose{text-align:center;margin-left:auto;margin-right:auto}
+.prose .ticks{text-align:left}
+.g-card>div{text-align:center}
+.area{text-align:center}
+.faq-grid .intro,.split .intro{text-align:center}
+.how li{text-align:center}
+.how .n{margin-left:auto;margin-right:auto}
