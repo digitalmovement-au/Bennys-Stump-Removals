@@ -645,3 +645,17 @@ h1,h2,h3,.finish dt,.factors b,.th-in>span,.cmp tbody th,.p-txt b,.how .cam{text
 .faq-tabs .tab{white-space:nowrap}
 .faq-tabs .tab-panel{max-width:960px;margin:0 auto}
 @media (max-width:1000px){.faq-tabs .tabbar{flex-wrap:wrap}}
+/* FAQ: tabs left, questions right */
+.faq-tabs .tab-layout{display:grid;grid-template-columns:minmax(240px,320px) 1fr;gap:clamp(28px,4vw,64px);align-items:start;max-width:1240px;margin:0 auto}
+.faq-tabs .tabbar{flex-direction:column;flex-wrap:nowrap;max-width:none;margin:0;position:sticky;top:104px}
+.faq-tabs .tab{flex:none;text-align:left;white-space:normal;padding:16px 18px;font-size:1rem;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.faq-tabs .tab::after{content:"›";font:400 1.5rem/1 var(--head);opacity:.6}
+.faq-tabs .tab[aria-selected="true"]::after{opacity:1}
+.faq-tabs .tab-panel{max-width:none;margin:0}
+.faq-tabs .tab-panels .faq-list details:first-of-type{border-top:2px solid var(--rule)}
+@media (max-width:860px){
+  .faq-tabs .tab-layout{grid-template-columns:1fr}
+  .faq-tabs .tabbar{position:static;display:grid;grid-template-columns:1fr 1fr}
+  .faq-tabs .tab{justify-content:center;text-align:center;padding:12px 10px;font-size:.92rem}
+  .faq-tabs .tab::after{display:none}
+}
