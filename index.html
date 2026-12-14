@@ -138,12 +138,22 @@ fieldset{border:0;padding:0;margin:0 0 18px;min-width:0}
 .white{background:var(--white)}
 
 /* How it works: real sequence */
-.how{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,44px);list-style:none;padding:0;margin:0}
-.how li{border-left:4px solid var(--coral);padding:4px 0 4px 22px}
-.how .n{font-weight:800;color:var(--coral-dk);font-size:.95rem;display:block;margin-bottom:6px}
-.how h3{margin-bottom:8px}
-.how p{color:var(--soft);margin:0}
-@media (max-width:820px){.how{grid-template-columns:1fr}}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,48px);list-style:none;padding:0;margin:0;position:relative}
+.how li{position:relative;background:var(--white);border:2px solid var(--rule);border-radius:12px;padding:0 0 28px;overflow:visible}
+.how .vis{position:relative;height:220px;border-radius:10px 10px 0 0;overflow:hidden;background:var(--teal)}
+.how .vis>img{width:100%;height:100%;object-fit:cover}
+.how .cam{position:absolute;left:14px;bottom:14px;background:var(--teal);color:var(--cream);font-weight:700;font-size:.85rem;padding:5px 11px;border-radius:4px}
+.how .n{position:relative;margin:-30px 0 0 24px;width:56px;height:56px;border-radius:50%;background:var(--coral);color:var(--teal-dk);display:grid;place-items:center;font:400 1.8rem/1 var(--head);border:4px solid var(--white);box-shadow:0 3px 0 var(--coral-dk)}
+.how h3{margin:14px 24px 8px}
+.how p{color:var(--soft);margin:0 24px}
+.how li:not(:last-child)::after{content:"";position:absolute;top:110px;right:calc(-1 * clamp(20px,3vw,48px));width:clamp(20px,3vw,48px);border-top:4px dashed var(--coral);z-index:1}
+.chat{display:flex;flex-direction:column;justify-content:center;gap:8px;padding:16px 18px;font-size:.86rem;line-height:1.35}
+.chat p{margin:0;padding:8px 12px;border-radius:14px;max-width:85%}
+.chat .me{align-self:flex-end;background:var(--coral);color:var(--teal-dk);border-bottom-right-radius:4px;font-weight:600}
+.chat .him{align-self:flex-start;background:var(--cream);color:var(--teal-dk);border-bottom-left-radius:4px;font-weight:600}
+.chat .pics{align-self:flex-end;display:flex;gap:6px}
+.chat .pics img{width:64px;height:48px;object-fit:cover;border-radius:6px;border:2px solid var(--cream)}
+@media (max-width:820px){.how{grid-template-columns:1fr}.how li::after{display:none}}
 
 /* Before / after */
 .ba-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(32px,5vw,80px);align-items:center}
@@ -158,7 +168,9 @@ fieldset{border:0;padding:0;margin:0 0 18px;min-width:0}
 .ba-note{font-size:.88rem;color:var(--soft);margin-top:10px}
 .finish{margin:22px 0 30px;border-top:2px solid var(--rule)}
 .finish div{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:14px 0;border-bottom:2px solid var(--rule)}
-.finish dt{font-weight:800}
+.finish dt{font-weight:800;display:flex;align-items:center;gap:10px}
+.ico.sm{width:30px;height:30px;margin:0;flex:none}
+.finish div{grid-template-columns:160px 1fr!important;align-items:center}
 .finish dd{margin:0;color:var(--soft)}
 @media (max-width:900px){.ba-grid{grid-template-columns:1fr}}
 
@@ -180,12 +192,19 @@ fieldset{border:0;padding:0;margin:0 0 18px;min-width:0}
 .why-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(32px,5vw,90px);align-items:start}
 .why-grid .intro{position:sticky;top:120px;margin:0}
 .why-grid .intro .btn{margin-top:28px}
-.why-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:34px 40px}
-.why-list li{padding-top:18px;border-top:3px solid var(--teal)}
+.why-list{list-style:none;margin:0;padding:0 0 28px;display:grid;grid-template-columns:1fr 1fr;gap:20px 22px}
+.why-list li{background:var(--paper);border:2px solid var(--rule);border-radius:10px;padding:24px 24px 26px;position:relative}
+.why-list li:nth-child(odd){transform:translateY(0)}
+.why-list li:nth-child(even){transform:translateY(28px)}
+.ico{width:52px;height:52px;display:block;margin-bottom:14px}
+.sticker{margin:40px 0 0;max-width:360px;background:var(--cream);padding:10px;border-radius:8px;border:3px solid var(--teal);box-shadow:8px 8px 0 var(--coral);transform:rotate(-2.5deg)}
+.sticker img{border-radius:4px}
+.sticker.tilt-r{transform:rotate(2deg)}
 .why-list h3{margin-bottom:8px}
 .why-list p{color:var(--soft);margin:0}
 @media (max-width:900px){.why-grid{grid-template-columns:1fr}.why-grid .intro{position:static}}
-@media (max-width:560px){.why-list{grid-template-columns:1fr}}
+@media (max-width:900px){.sticker{display:none}}
+@media (max-width:560px){.why-list{grid-template-columns:1fr;padding:0}.why-list li:nth-child(even){transform:none}}
 
 /* Grinding vs removal table */
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -193,7 +212,13 @@ fieldset{border:0;padding:0;margin:0 0 18px;min-width:0}
 .cmp{width:100%;border-collapse:collapse;min-width:640px;background:var(--white)}
 .cmp th,.cmp td{text-align:left;padding:16px 20px;border-bottom:1px solid var(--rule);vertical-align:top}
 .cmp tbody tr:last-child>*{border-bottom:0}
-.cmp thead th{font-family:var(--head);font-weight:400;font-size:1.35rem;background:var(--paper)}
+.cmp thead th{font-family:var(--head);font-weight:400;font-size:1.35rem;background:var(--paper);padding:18px 20px}
+.th-in{display:flex;align-items:center;gap:14px}
+.th-in .ico{width:44px;height:44px;margin:0;flex:none}
+.th-in small{display:block;font:600 .85rem var(--body);opacity:.8;margin-top:2px}
+.cmp thead th:nth-child(2) .ico{background:var(--cream);border-radius:50%;padding:3px}
+.cmp tbody tr:nth-child(even) th{background:#fdf8ec}
+.cmp-wrap{box-shadow:8px 8px 0 var(--teal)}
 .cmp thead th:nth-child(2){background:var(--teal);color:var(--cream)}
 .cmp tbody th{font-weight:800;width:22%}
 .cmp td:nth-child(2){background:#fdf8ec;font-weight:600}
@@ -202,7 +227,14 @@ fieldset{border:0;padding:0;margin:0 0 18px;min-width:0}
 /* Prep checklist */
 .prep-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(32px,5vw,90px);align-items:start}
 .prep-grid .intro{margin:0}
-.prep{list-style:none;margin:0;padding:0;border-top:2px solid var(--rule)}
+.clip{position:relative;background:var(--white);border:3px solid var(--teal);border-radius:12px;padding:44px clamp(18px,3vw,40px) 20px;box-shadow:10px 10px 0 var(--cream)}
+.clip::before{content:"";position:absolute;top:-16px;left:50%;transform:translateX(-50%);width:120px;height:30px;border-radius:8px;background:var(--teal);box-shadow:inset 0 -6px 0 var(--teal-dk)}
+.prep{list-style:none;margin:0;padding:0}
+.prep li:last-child{border-bottom:0}
+.progress{margin-top:28px;max-width:360px}
+.progress .bar{height:14px;border-radius:999px;background:var(--white);border:2px solid var(--teal);overflow:hidden}
+.progress .bar span{display:block;height:100%;width:0;background:var(--coral);transition:width .35s ease}
+.progress p{margin:8px 0 0;font-weight:800;color:var(--teal)}
 .prep li{border-bottom:2px solid var(--rule)}
 .prep label{display:flex;gap:16px;align-items:flex-start;padding:16px 4px;cursor:pointer}
 .prep input{appearance:none;flex:none;width:26px;height:26px;margin:1px 0 0;border:2.5px solid var(--teal);border-radius:5px;background:#fff;display:grid;place-items:center;cursor:pointer}
@@ -216,18 +248,30 @@ fieldset{border:0;padding:0;margin:0 0 18px;min-width:0}
 /* Price factors */
 .price-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(32px,5vw,90px);align-items:start}
 .factors{margin:0;padding:0;list-style:none}
-.factors li{display:grid;grid-template-columns:200px 1fr;gap:20px;padding:20px 0;border-bottom:1px solid rgba(250,228,179,.25)}
+.factors li{display:grid;grid-template-columns:56px 180px 1fr;align-items:center;gap:20px;padding:20px 0;border-bottom:1px solid rgba(250,228,179,.25)}
 .factors li:first-child{border-top:1px solid rgba(250,228,179,.25)}
 .factors b{font-family:var(--head);font-weight:400;font-size:1.45rem;color:var(--coral)}
 .factors span{color:#e2d5b4}
 .price-grid .btn{margin-top:28px}
 @media (max-width:900px){.price-grid{grid-template-columns:1fr}}
-@media (max-width:520px){.factors li{grid-template-columns:1fr;gap:4px}}
+.factors .ico{width:52px;height:52px;margin:0;background:var(--cream);border-radius:12px;padding:5px}
+.measure{position:relative;margin:40px 0 0;max-width:440px;border:4px solid var(--cream);border-radius:10px;overflow:hidden}
+.measure img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.measure svg{position:absolute;inset:0;width:100%;height:100%}
+.measure figcaption{position:absolute;left:50%;top:38%;transform:translate(-50%,-150%);background:var(--coral);color:var(--teal-dk);font-weight:800;font-size:.9rem;padding:6px 12px;border-radius:4px;white-space:nowrap}
+@media (max-width:520px){.factors li{grid-template-columns:52px 1fr;gap:6px 16px}.factors li span{grid-column:2}}
 
 /* FAQ */
 .faq-grid{display:grid;grid-template-columns:.75fr 1.25fr;gap:clamp(32px,5vw,90px)}
 .faq-grid .intro{margin:0}
-.area{margin-top:34px;padding:22px 24px;background:var(--paper);border-radius:10px;border:2px solid var(--rule)}
+.area{margin-top:34px;background:var(--paper);border-radius:10px;border:2px solid var(--rule);overflow:hidden;padding:0 0 22px}
+.area img{width:100%;aspect-ratio:16/8;object-fit:cover;margin-bottom:18px;border-bottom:2px solid var(--rule)}
+.area h3,.area p{margin-left:24px;margin-right:24px}
+.ask{display:flex;gap:16px;align-items:center;margin-top:18px;background:var(--teal);color:var(--cream);border-radius:10px;padding:18px 20px}
+.ask img{width:72px;flex:none}
+.ask h3{margin-bottom:2px}
+.ask p{margin:0 0 6px;color:#e2d5b4;font-size:.95rem}
+.ask a{color:var(--coral);font-weight:800}
 .area h3{margin-bottom:6px}
 .area p{margin:0;color:var(--soft)}
 details{border-bottom:2px solid var(--rule)}
@@ -290,6 +334,22 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 </head>
 <body>
 <a class="skip" href="#quote">Skip to free quote</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-warn" viewBox="0 0 48 48"><path d="M24 6 44 40H4Z" fill="#f46b47" stroke="#0a4856" stroke-width="3" stroke-linejoin="round"/><path d="M24 18v10" stroke="#0a4856" stroke-width="3.5" stroke-linecap="round"/><circle cx="24" cy="34" r="2.2" fill="#0a4856"/></symbol>
+    <symbol id="i-lawn" viewBox="0 0 48 48"><path d="M4 40h40" stroke="#0a4856" stroke-width="3" stroke-linecap="round"/><path d="M10 40c0-8 2-14 6-18M16 40c0-6-1-11-4-14M28 40c0-9 3-15 8-19M34 40c0-6-2-10-5-13M22 40c0-5 1-9 3-12" fill="none" stroke="#0a4856" stroke-width="3" stroke-linecap="round"/><circle cx="38" cy="12" r="5" fill="#f46b47" stroke="#0a4856" stroke-width="2.5"/></symbol>
+    <symbol id="i-sprout" viewBox="0 0 48 48"><path d="M10 42h28l-3-14H13Z" fill="#fae4b3" stroke="#0a4856" stroke-width="3" stroke-linejoin="round"/><ellipse cx="24" cy="28" rx="11" ry="3.5" fill="#f46b47" stroke="#0a4856" stroke-width="2.5"/><path d="M24 25V12" stroke="#0a4856" stroke-width="3" stroke-linecap="round"/><path d="M24 16c-6 0-9-4-9-8 5 0 9 3 9 8ZM24 13c5 0 8-3 8-7-4 0-8 2-8 7Z" fill="#0a4856"/><path d="M6 6l36 36" stroke="#f46b47" stroke-width="3.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-bug" viewBox="0 0 48 48"><path d="M13 16l-6-5M35 16l6-5M11 26H4M37 26h7M13 35l-6 5M35 35l6 5" stroke="#0a4856" stroke-width="3" stroke-linecap="round"/><ellipse cx="24" cy="28" rx="11" ry="14" fill="#f46b47" stroke="#0a4856" stroke-width="3"/><path d="M24 15v27" stroke="#0a4856" stroke-width="2.5"/><circle cx="24" cy="11" r="5" fill="#0a4856"/></symbol>
+    <symbol id="i-house" viewBox="0 0 48 48"><path d="M6 22 24 7l18 15" fill="none" stroke="#0a4856" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 19v22h26V19" fill="#fae4b3" stroke="#0a4856" stroke-width="3" stroke-linejoin="round"/><path d="M20 41V29h8v12" fill="#f46b47" stroke="#0a4856" stroke-width="3" stroke-linejoin="round"/></symbol>
+    <symbol id="i-shovel" viewBox="0 0 48 48"><path d="M33 6l9 9" stroke="#0a4856" stroke-width="4" stroke-linecap="round"/><path d="M37 11 21 27" stroke="#0a4856" stroke-width="3.5" stroke-linecap="round"/><path d="M17 23l8 8-7 9c-3 3-9 3-12 0s-3-9 0-12Z" fill="#f46b47" stroke="#0a4856" stroke-width="3" stroke-linejoin="round"/></symbol>
+    <symbol id="i-tape" viewBox="0 0 48 48"><rect x="4" y="12" width="24" height="24" rx="6" fill="#f46b47" stroke="#0a4856" stroke-width="3"/><circle cx="16" cy="24" r="5" fill="#fae4b3" stroke="#0a4856" stroke-width="2.5"/><path d="M28 30h16v6H28" fill="#fae4b3" stroke="#0a4856" stroke-width="2.5" stroke-linejoin="round"/><path d="M33 30v3M38 30v3" stroke="#0a4856" stroke-width="2"/></symbol>
+    <symbol id="i-stumps" viewBox="0 0 48 48"><path d="M4 42h40" stroke="#0a4856" stroke-width="3" stroke-linecap="round"/><path d="M7 42l2-12h12l2 12" fill="#fae4b3" stroke="#0a4856" stroke-width="3" stroke-linejoin="round"/><ellipse cx="15" cy="30" rx="6" ry="2.5" fill="#f46b47" stroke="#0a4856" stroke-width="2.5"/><path d="M26 42l2-18h12l2 18" fill="#fae4b3" stroke="#0a4856" stroke-width="3" stroke-linejoin="round"/><ellipse cx="34" cy="24" rx="6" ry="2.5" fill="#f46b47" stroke="#0a4856" stroke-width="2.5"/></symbol>
+    <symbol id="i-gate" viewBox="0 0 48 48"><path d="M8 6v36M40 6v36" stroke="#0a4856" stroke-width="4" stroke-linecap="round"/><path d="M12 12h24M12 36h24" stroke="#0a4856" stroke-width="3"/><path d="M16 12v24M22 12v24M28 12v24M34 12v24" stroke="#f46b47" stroke-width="3"/><path d="M14 24h-8M34 24h8" stroke="#0a4856" stroke-width="0"/></symbol>
+    <symbol id="i-barrow" viewBox="0 0 48 48"><path d="M4 16h30l-5 14H11Z" fill="#f46b47" stroke="#0a4856" stroke-width="3" stroke-linejoin="round"/><path d="M34 16l5-6h5M11 30l-3 8M29 30l4 8" stroke="#0a4856" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="37" r="5" fill="#fae4b3" stroke="#0a4856" stroke-width="3"/><path d="M10 12c2-3 6-3 8 0M18 11c2-3 6-3 8 0" fill="none" stroke="#0a4856" stroke-width="2.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-grinder" viewBox="0 0 48 48"><circle cx="24" cy="24" r="15" fill="#f46b47" stroke="#0a4856" stroke-width="3"/><path d="M24 4v6M24 38v6M4 24h6M38 24h6M10 10l4 4M34 34l4 4M38 10l-4 4M14 34l-4 4" stroke="#0a4856" stroke-width="3.5" stroke-linecap="round"/><circle cx="24" cy="24" r="5" fill="#fae4b3" stroke="#0a4856" stroke-width="2.5"/></symbol>
+  </defs>
+</svg>
+
 
 <header class="top">
   <div class="wrap">
@@ -387,14 +447,15 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
       <h2 id="why-h">Why get rid of an old stump?</h2>
       <p>A stump left behind after a tree comes down rarely stays harmless. Here's what grinding it out gets you.</p>
       <a class="btn btn-coral" href="#quote">Get my free quote</a>
+      <figure class="sticker"><img src="https://bennysstumpremovals.com.au/assets/yard-guide-single.webp" alt="Illustration of an old stump sitting in a backyard lawn" loading="lazy"></figure>
     </div>
     <ul class="why-list">
-      <li><h3>Safer to walk and mow</h3><p>No more catching a toe, a mower blade or a whipper snipper line on the edge of a stump hidden in the grass.</p></li>
-      <li><h3>Your space back</h3><p>The patch can go back to lawn, a new garden bed, a path, a shed slab or paving.</p></li>
-      <li><h3>Less chance of regrowth</h3><p>Some trees keep sending up shoots from a live stump. Grinding below ground takes away the part that keeps sprouting.</p></li>
-      <li><h3>Fewer pests and fungi</h3><p>Rotting wood can attract termites, wood borers and fungi. Removing the stump removes the food source sitting in your yard.</p></li>
-      <li><h3>A tidier looking yard</h3><p>Handy if you're selling, renting out or just sick of mowing around it.</p></li>
-      <li><h3>Easier than doing it yourself</h3><p>Digging out a stump by hand or with a hired machine is hard work and risky near fences and buried services.</p></li>
+      <li><svg class="ico" aria-hidden="true"><use href="#i-warn"/></svg><h3>Safer to walk and mow</h3><p>No more catching a toe, a mower blade or a whipper snipper line on the edge of a stump hidden in the grass.</p></li>
+      <li><svg class="ico" aria-hidden="true"><use href="#i-lawn"/></svg><h3>Your space back</h3><p>The patch can go back to lawn, a new garden bed, a path, a shed slab or paving.</p></li>
+      <li><svg class="ico" aria-hidden="true"><use href="#i-sprout"/></svg><h3>Less chance of regrowth</h3><p>Some trees keep sending up shoots from a live stump. Grinding below ground takes away the part that keeps sprouting.</p></li>
+      <li><svg class="ico" aria-hidden="true"><use href="#i-bug"/></svg><h3>Fewer pests and fungi</h3><p>Rotting wood can attract termites, wood borers and fungi. Removing the stump removes the food source sitting in your yard.</p></li>
+      <li><svg class="ico" aria-hidden="true"><use href="#i-house"/></svg><h3>A tidier looking yard</h3><p>Handy if you're selling, renting out or just sick of mowing around it.</p></li>
+      <li><svg class="ico" aria-hidden="true"><use href="#i-shovel"/></svg><h3>Easier than doing it yourself</h3><p>Digging out a stump by hand or with a hired machine is hard work and risky near fences and buried services.</p></li>
     </ul>
   </div>
 </section>
@@ -406,9 +467,9 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
       <p>No one has to come out just to give you a price.</p>
     </div>
     <ol class="how">
-      <li><span class="n">Step 1</span><h3>Snap the stump</h3><p>One photo of the whole stump and one of the way in. Add the rough width if you know it.</p></li>
-      <li><span class="n">Step 2</span><h3>Talk it through</h3><p>Benny replies the same day. If a fence, buried service or tight turn needs a closer look, he'll tell you what he needs to confirm the price.</p></li>
-      <li><span class="n">Step 3</span><h3>Agree on the job</h3><p>Check the grind, what happens to the chips and the price before you pick a day.</p></li>
+      <li><div class="vis"><img src="https://bennysstumpremovals.com.au/assets/stump-example.webp" alt="Photo of a stump taken for a quote" loading="lazy"><span class="cam">2 photos</span></div><span class="n">1</span><h3>Snap the stump</h3><p>One photo of the whole stump and one of the way in. Add the rough width if you know it.</p></li>
+      <li><div class="vis chat" aria-hidden="true"><p class="me">Hi Benny, one stump in Ringwood. Side gate access. Photos attached.</p><div class="pics"><img src="https://bennysstumpremovals.com.au/assets/stump-example.webp" alt="" loading="lazy"><img src="https://bennysstumpremovals.com.au/assets/access-example.webp" alt="" loading="lazy"></div><p class="him">Thanks! Your price is on its way today.</p></div><span class="n">2</span><h3>Talk it through</h3><p>Benny replies the same day. If a fence, buried service or tight turn needs a closer look, he'll tell you what he needs to confirm the price.</p></li>
+      <li><div class="vis"><img src="https://bennysstumpremovals.com.au/assets/yard-after.webp" alt="A lawn after the stump has been ground out" loading="lazy"><span class="cam">Job done</span></div><span class="n">3</span><h3>Agree on the job</h3><p>Check the grind, what happens to the chips and the price before you pick a day.</p></li>
     </ol>
   </div>
 </section>
@@ -429,9 +490,9 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
       <h2 id="ba-h">After the grind</h2>
       <p style="color:var(--soft);font-size:1.12rem;margin-top:18px">Grinding breaks up the woody base below ground level and leaves chips and loose soil where the stump stood. How it's finished depends on what's going there next.</p>
       <dl class="finish">
-        <div><dt>Lawn</dt><dd>Needs soil over the patch before turf or seed.</dd></div>
-        <div><dt>Garden bed</dt><dd>Keep the chip and soil mix for the garden, or have it taken away.</dd></div>
-        <div><dt>Paving</dt><dd>Needs a firm base, so mention it when you ask for a quote.</dd></div>
+        <div><dt><svg class="ico sm" aria-hidden="true"><use href="#i-lawn"/></svg>Lawn</dt><dd>Needs soil over the patch before turf or seed.</dd></div>
+        <div><dt><svg class="ico sm" aria-hidden="true"><use href="#i-barrow"/></svg>Garden bed</dt><dd>Keep the chip and soil mix for the garden, or have it taken away.</dd></div>
+        <div><dt><svg class="ico sm" aria-hidden="true"><use href="#i-house"/></svg>Paving</dt><dd>Needs a firm base, so mention it when you ask for a quote.</dd></div>
       </dl>
       <a class="btn btn-coral" href="#quote">Get my free quote</a>
     </div>
@@ -481,7 +542,7 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
     </div>
     <div class="cmp-wrap">
       <table class="cmp">
-        <thead><tr><th scope="col"><span class="vh">Compare</span></th><th scope="col">Stump grinding</th><th scope="col">Digging it out</th></tr></thead>
+        <thead><tr><th scope="col"><span class="vh">Compare</span></th><th scope="col"><span class="th-in"><svg class="ico" aria-hidden="true"><use href="#i-grinder"/></svg><span>Stump grinding<small>What Benny does</small></span></span></th><th scope="col"><span class="th-in"><svg class="ico" aria-hidden="true"><use href="#i-shovel"/></svg><span>Digging it out<small>Excavation</small></span></span></th></tr></thead>
         <tbody>
           <tr><th scope="row">What happens</th><td>The stump is ground into chips below ground level</td><td>The stump and root ball are dug or pulled out whole</td></tr>
           <tr><th scope="row">Mess left behind</th><td>Chips and loose soil where the stump was</td><td>A large hole that needs filling</td></tr>
@@ -501,12 +562,17 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
       <h2 id="price-h">What affects the price</h2>
       <p>Every yard is different, so every job is priced from your photos. A tape measure beside the stump helps.</p>
       <a class="btn btn-coral" href="#quote">Get my free quote</a>
+      <figure class="measure">
+        <img src="https://bennysstumpremovals.com.au/assets/stump-example.webp" alt="Stump photo with a width measurement across the cut top" loading="lazy">
+        <svg viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true"><path d="M92 128H312" stroke="#fae4b3" stroke-width="4" stroke-dasharray="2 0"/><path d="M92 112v32M312 112v32" stroke="#fae4b3" stroke-width="4" stroke-linecap="round"/></svg>
+        <figcaption>Measure across the cut top</figcaption>
+      </figure>
     </div>
     <ul class="factors">
-      <li><b>Stump width</b><span>Measured across the cut top.</span></li>
-      <li><b>How many</b><span>The number of stumps and how far apart they are.</span></li>
-      <li><b>Access</b><span>Gate width, steps and tight turns on the way in.</span></li>
-      <li><b>Cleanup</b><span>Keep the chips for the garden, or have them taken away.</span></li>
+      <li><svg class="ico" aria-hidden="true"><use href="#i-tape"/></svg><b>Stump width</b><span>Measured across the cut top.</span></li>
+      <li><svg class="ico" aria-hidden="true"><use href="#i-stumps"/></svg><b>How many</b><span>The number of stumps and how far apart they are.</span></li>
+      <li><svg class="ico" aria-hidden="true"><use href="#i-gate"/></svg><b>Access</b><span>Gate width, steps and tight turns on the way in.</span></li>
+      <li><svg class="ico" aria-hidden="true"><use href="#i-barrow"/></svg><b>Cleanup</b><span>Keep the chips for the garden, or have them taken away.</span></li>
     </ul>
   </div>
 </section>
@@ -516,7 +582,10 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
     <div class="intro">
       <h2 id="prep-h">Getting ready for grinding day</h2>
       <p>A few minutes of prep makes the job quicker and safer. Tick them off as you go.</p>
+      <div class="progress" aria-live="polite"><div class="bar"><span id="prepBar"></span></div><p id="prepCount">0 of 7 ready</p></div>
+      <figure class="sticker tilt-r"><img src="https://bennysstumpremovals.com.au/assets/yard-guide-gate.webp" alt="Illustration of a clear side path and open gate" loading="lazy"></figure>
     </div>
+    <div class="clip">
     <ul class="prep">
       <li><label><input type="checkbox"><span><b>Clear the way in.</b> Move bins, bikes, pots and hoses from the side path and gate.</span></label></li>
       <li><label><input type="checkbox"><span><b>Mark what's buried.</b> Tell Benny about irrigation lines, drains, gas or power running to a shed near the stump.</span></label></li>
@@ -526,6 +595,7 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
       <li><label><input type="checkbox"><span><b>Give the neighbours a heads-up</b> if the stump is near a shared fence.</span></label></li>
       <li><label><input type="checkbox"><span><b>Decide on the chips.</b> Keep them for garden mulch or arrange for them to be taken away.</span></label></li>
     </ul>
+    </div>
   </div>
 </section>
 
@@ -537,8 +607,13 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
         <p>Something else? Call Benny on <a href="tel:0421451402"><b>0421 451 402</b></a>.</p>
       </div>
       <div class="area">
+        <img src="https://bennysstumpremovals.com.au/assets/yard-guide-multiple.webp" alt="" loading="lazy">
         <h3>Where Benny works</h3>
         <p>Based in Rowville. Stump grinding across metropolitan Melbourne, from the inner suburbs to the outer north, south, east and west.</p>
+      </div>
+      <div class="ask">
+        <img src="https://bennysstumpremovals.com.au/assets/perched-kooka.webp" alt="" width="80" height="80" loading="lazy">
+        <div><h3>Still not sure?</h3><p>Text Benny a photo and ask. No obligation.</p><a href="sms:0421451402">Text 0421 451 402</a></div>
       </div>
     </div>
     <div>
@@ -681,6 +756,11 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
       window.location.href='sms:0421451402'+sep+'body='+encodeURIComponent(msg);
     });
   });
+
+  // Prep checklist progress
+  var boxes=document.querySelectorAll('.prep input'), bar=document.getElementById('prepBar'), cnt=document.getElementById('prepCount');
+  function prog(){var n=0;boxes.forEach(function(b){if(b.checked)n++});bar.style.width=(n/boxes.length*100)+'%';cnt.textContent=n===boxes.length?'All set for grinding day':n+' of '+boxes.length+' ready';}
+  boxes.forEach(function(b){b.addEventListener('change',prog)});prog();
 
   // Back to top: appears after the hero, eases back up
   var tt=document.querySelector('.to-top');
