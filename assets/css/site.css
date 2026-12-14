@@ -693,3 +693,15 @@ h1,h2,h3,.finish dt,.factors b,.th-in>span,.cmp tbody th,.p-txt b,.how .cam{text
 .sub{font-size:1rem}
 /* Centre the menu between the logo and the call/quote buttons on bigger screens */
 @media (min-width:1341px){.nav{flex:1;justify-content:center;margin-left:0}.top>.wrap{gap:24px}}
+
+/* Every section aligns to the same left/right edges */
+.wrap.narrow{max-width:var(--wrap)}
+.timeline{max-width:none}
+.ticks.two-col{grid-template-columns:repeat(3,1fr)}
+.glossary{grid-template-columns:repeat(3,1fr)}
+.faq-list details p{max-width:none}
+.priv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,28px)}
+.priv-grid h2{font-size:clamp(1.5rem,2.2vw,2rem);margin-bottom:12px}
+.priv-grid a{color:var(--teal);font-weight:700}
+@media (max-width:1000px){.ticks.two-col,.glossary{grid-template-columns:1fr 1fr}.priv-grid{grid-template-columns:1fr}}
+@media (max-width:700px){.ticks.two-col,.glossary{grid-template-columns:1fr}}
