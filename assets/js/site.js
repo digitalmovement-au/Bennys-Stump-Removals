@@ -105,7 +105,7 @@
   mb.addEventListener('click',function(){setMenu(mb.getAttribute('aria-expanded')!=='true')});
   mn.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){setMenu(false)})});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&mn.classList.contains('open')){setMenu(false);mb.focus();}});
-  window.addEventListener('resize',function(){if(window.innerWidth>1180)setMenu(false)});
+  window.addEventListener('resize',function(){if(window.innerWidth>1240)setMenu(false)});
   }
 
   // Services submenu: click/keyboard toggle (hover handled in CSS)
