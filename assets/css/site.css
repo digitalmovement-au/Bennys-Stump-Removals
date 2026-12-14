@@ -626,3 +626,7 @@ h1,h2,h3,.finish dt,.factors b,.th-in>span,.cmp tbody th,.p-txt b,.how .cam{text
 @media (max-width:480px){.toc.five{grid-template-columns:1fr}}
 .cmp.glance td .text-link{color:var(--teal);text-decoration-color:var(--coral);text-underline-offset:4px}
 .cmp-wrap+.cmp-wrap{margin-top:24px}
+.regions.one-row{grid-template-columns:repeat(6,1fr)}
+.regions.one-row div{display:flex;flex-direction:column;justify-content:center}
+@media (max-width:1100px){.regions.one-row{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:600px){.regions.one-row{grid-template-columns:1fr 1fr}}
