@@ -851,3 +851,4 @@ summary{font-size:1.18rem}
   .map-over{height:auto;display:block}
   .map-tag{max-width:none;margin:-36px 0 28px;box-shadow:6px 6px 0 var(--coral)}
 }
+.map-band,.map-full{background:var(--teal-dk)!important}
