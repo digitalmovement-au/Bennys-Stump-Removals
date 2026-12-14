@@ -590,10 +590,10 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
   window.addEventListener('scroll',onScroll,{passive:true});onScroll();
   function toTop(e){
     if(e)e.preventDefault();
-    if(reduce){window.scrollTo(0,0);return;}
+    if(reduce){window.scrollTo({top:0,behavior:'instant'});return;}
     var startY=window.scrollY, t0=null, dur=Math.min(1100,350+startY/6);
     var ease=function(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2};
-    function step(ts){if(t0===null)t0=ts;var p=Math.min(1,(ts-t0)/dur);window.scrollTo(0,startY*(1-ease(p)));if(p<1)requestAnimationFrame(step);}
+    function step(ts){if(t0===null)t0=ts;var p=Math.min(1,(ts-t0)/dur);window.scrollTo({top:startY*(1-ease(p)),behavior:'instant'});if(p<1)requestAnimationFrame(step);}
     requestAnimationFrame(step);
   }
   tt.addEventListener('click',toTop);
