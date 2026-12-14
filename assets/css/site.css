@@ -669,3 +669,4 @@ h1,h2,h3,.finish dt,.factors b,.th-in>span,.cmp tbody th,.p-txt b,.how .cam{text
 @media (max-width:1100px){.ticks.five-row{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:760px){.ticks.five-row{grid-template-columns:1fr 1fr}}
 @media (max-width:480px){.ticks.five-row{grid-template-columns:1fr}}
+.tab{text-transform:capitalize}
