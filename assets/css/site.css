@@ -751,3 +751,22 @@ h1,h2,h3,.finish dt,.factors b,.th-in>span,.cmp tbody th,.p-txt b,.how .cam{text
 .doc-contact b{color:var(--text)}
 @media (max-width:860px){.doc-grid{grid-template-columns:1fr}.doc-toc{position:static}}
 .doc-n{color:inherit}
+
+/* Readability: slightly larger body and card text, a touch more contrast */
+:root{--soft:#365259}
+body{font-size:1.125rem}
+.intro p,.m-copy p,.prose p,.doc-sec p,.doc-sec li{font-size:1.15rem}
+.why-list p,.yard p,.how p,.g-card p,.timeline p,.glossary dd,.finish dd,.factors span,.ticks li,.faq-list details p,details p,.area p,.regions span,.rel small,.c-card small{font-size:1.06rem;line-height:1.6}
+.ticks.small li{font-size:1.04rem}
+.p-txt span{font-size:clamp(1.02rem,1.15vw,1.12rem)}
+.quote .sub{font-size:1.02rem}
+.quote .fine{font-size:.95rem}
+.field>label,.field legend{font-size:1rem}
+.opts span{font-size:1rem}
+.hero .lede,.ph-lede{font-size:clamp(1.15rem,1.45vw,1.35rem)}
+.hero-photos figcaption{font-size:.98rem}
+.ba-note{font-size:.95rem}
+.teal .intro p,.factors span{color:#ecdfbe}
+footer{font-size:1.02rem}
+.foot-grid li span{font-size:.9rem}
+summary{font-size:1.18rem}
