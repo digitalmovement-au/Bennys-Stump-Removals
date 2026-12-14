@@ -287,6 +287,22 @@ fieldset{border:0;padding:0;margin:0 0 18px;min-width:0}
 .cmp thead th:nth-child(2) .ico{background:var(--cream);border-radius:50%;padding:3px}
 .cmp tbody tr:nth-child(even) th{background:#fdf8ec}
 .cmp-wrap{box-shadow:8px 8px 0 var(--teal)}
+.cmp thead th.corner .th-in>span{white-space:nowrap}
+@media (max-width:1100px){.cmp thead th.corner img{display:none}}
+@media (max-width:640px){
+  .cmp-wrap{overflow:visible;border:0;box-shadow:none}
+  .cmp{min-width:0;background:transparent}
+  .cmp thead{display:none}
+  .cmp,.cmp tbody,.cmp tr,.cmp th,.cmp td{display:block;width:100%}
+  .cmp tr{background:var(--white);border:2px solid var(--rule);border-radius:10px;margin-bottom:14px;overflow:hidden;box-shadow:5px 5px 0 var(--teal)}
+  .cmp tbody th{width:100%;background:var(--paper)!important;font-family:var(--head);font-weight:400;font-size:1.25rem;text-align:center;border-bottom:2px solid var(--rule)}
+  .cmp td{border-bottom:1px solid var(--rule);text-align:left}
+  .cmp td::before{content:attr(data-label);display:block;font-weight:800;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;margin-bottom:3px}
+  .cmp td:nth-child(2)::before{color:var(--coral-dk)}
+  .cmp td:nth-child(3)::before{color:var(--soft)}
+  .cmp tbody tr:last-child>*{border-bottom:1px solid var(--rule)}
+  .cmp tr>td:last-child{border-bottom:0!important}
+}
 .cmp thead th:nth-child(2){background:var(--teal);color:var(--cream)}
 .cmp thead th.corner{color:var(--teal)}
 .cmp thead th.corner img{width:44px;height:44px;object-fit:contain;flex:none}
@@ -410,6 +426,7 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
   .intro{text-align:center;margin-left:auto;margin-right:auto}
   .why-grid .intro{align-items:center}
   .price-list{text-align:center}
+  .factors{text-align:left}
   .why-list li{text-align:center}
   .why-list .ico{margin-left:auto;margin-right:auto}
   .how li{text-align:center}
@@ -691,12 +708,12 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
       <table class="cmp">
         <thead><tr><th scope="col" class="corner"><span class="th-in"><img src="https://bennysstumpremovals.com.au/assets/perched-kooka.webp" alt="" width="44" height="44" loading="lazy"><span>Side by side<small>How they compare</small></span></span></th><th scope="col"><span class="th-in"><svg class="ico" aria-hidden="true"><use href="#i-grinder"/></svg><span>Stump grinding<small>What Benny does</small></span></span></th><th scope="col"><span class="th-in"><svg class="ico" aria-hidden="true"><use href="#i-shovel"/></svg><span>Digging it out<small>Excavation</small></span></span></th></tr></thead>
         <tbody>
-          <tr><th scope="row">What happens</th><td>The stump is ground into chips below ground level</td><td>The stump and root ball are dug or pulled out whole</td></tr>
-          <tr><th scope="row">Mess left behind</th><td>Chips and loose soil where the stump was</td><td>A large hole that needs filling</td></tr>
-          <tr><th scope="row">Impact on the yard</th><td>Contained to the stump area</td><td>Wider digging around the roots</td></tr>
-          <tr><th scope="row">Roots</th><td>Main root plate ground in the agreed area, outer roots stay</td><td>Most of the root system comes out</td></tr>
-          <tr><th scope="row">Access</th><td>Compact grinders can fit through side gates</td><td>Usually needs bigger machinery</td></tr>
-          <tr><th scope="row">Good for</th><td>Lawn, garden beds and most paving prep</td><td>Building footings and major excavation</td></tr>
+          <tr><th scope="row">What happens</th><td data-label="Stump grinding">The stump is ground into chips below ground level</td><td data-label="Digging it out">The stump and root ball are dug or pulled out whole</td></tr>
+          <tr><th scope="row">Mess left behind</th><td data-label="Stump grinding">Chips and loose soil where the stump was</td><td data-label="Digging it out">A large hole that needs filling</td></tr>
+          <tr><th scope="row">Impact on the yard</th><td data-label="Stump grinding">Contained to the stump area</td><td data-label="Digging it out">Wider digging around the roots</td></tr>
+          <tr><th scope="row">Roots</th><td data-label="Stump grinding">Main root plate ground in the agreed area, outer roots stay</td><td data-label="Digging it out">Most of the root system comes out</td></tr>
+          <tr><th scope="row">Access</th><td data-label="Stump grinding">Compact grinders can fit through side gates</td><td data-label="Digging it out">Usually needs bigger machinery</td></tr>
+          <tr><th scope="row">Good for</th><td data-label="Stump grinding">Lawn, garden beds and most paving prep</td><td data-label="Digging it out">Building footings and major excavation</td></tr>
         </tbody>
       </table>
     </div>
