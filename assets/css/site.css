@@ -538,3 +538,4 @@ h1,h2,h3,.finish dt,.factors b,.th-in>span,.cmp tbody th,.p-txt b,.how .cam{text
 .inner .final{scroll-margin-top:80px}
 @media (max-width:760px){.prose{text-align:center;margin:0 auto}.prose .ticks{text-align:left}.split .intro{text-align:center}}
 .page-hero .hero-ctas{animation-delay:.25s}
+@media (max-width:600px){.ph-art{display:none}.page-hero{padding-bottom:48px}}
